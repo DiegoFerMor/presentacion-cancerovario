@@ -66,9 +66,11 @@
         
         .text-balance { text-wrap: balance; }
         
-        /* Estilos de Chat: Forzado de color Oro Mate e Inactivación de Rojo en Hover */
+        ::selection { background-color: #06706e; color: #ffffff; }
+
+        /* MAQUILLAJE CORPORATIVO PARA EL CHAT DE n8n (Blindado Ovario) */
         :root {
-            /* Tono base del chat (Teal) y sombras obligatorias para matar el rojo por defecto de n8n */
+            /* Tono base del chat (Teal) */
             --chat--color--primary: #045150 !important; 
             --chat--color--primary-shade-50: #033d3c !important; 
             --chat--color--primary-shade-100: #022928 !important; 
@@ -78,7 +80,7 @@
             --chat--color--secondary-shade-50: #b8972e !important; 
             --chat--color--secondary-shade-100: #9c8027 !important; 
             
-            /* Control de la burbuja (Toggle) siempre en Oro */
+            /* Control de la burbuja (Toggle) */
             --chat--toggle--background: #d4af37 !important; 
             --chat--toggle--background-hover: #b8972e !important; 
             --chat--toggle--background-active: #9c8027 !important; 
@@ -86,17 +88,25 @@
         }
 
         /* Bloqueo absoluto contra la hoja de estilos externa del chat para la burbuja */
-        [class*="chat-toggle"],
-        [class*="chat-toggle"]:hover,
-        [class*="chat-toggle"]:active,
-        [class*="chat-toggle"]:focus {
+        #n8n-chat .chat-wrapper > button,
+        [class*="chat-toggle"] {
             background-color: #d4af37 !important;
             border-color: #d4af37 !important;
             color: #ffffff !important;
+            transition: all 0.3s ease !important;
         }
 
-        ::selection { background-color: #06706e; color: #ffffff; }
+        /* Forzamos el oro profundo en el hover, anulando el color por defecto */
+        #n8n-chat .chat-wrapper > button:hover,
+        [class*="chat-toggle"]:hover,
+        #n8n-chat .chat-wrapper > button:active,
+        [class*="chat-toggle"]:active {
+            background-color: #b8972e !important;
+            border-color: #b8972e !important;
+            transform: scale(1.05) !important;
+        }
     </style>
+    <!-- Estilos de n8n Chat -->
     <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
 </head>
 <body class="bg-surface text-on-surface">
@@ -127,12 +137,13 @@
                 <div class="lg:col-span-8 space-y-8 reveal">
                     <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
                         <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-                        <span class="text-[10px] font-black uppercase tracking-widest text-white/90">Edición 2027</span>
+                        <!-- Actualizado Edición 2026 -->
+                        <span class="text-[10px] font-black uppercase tracking-widest text-white/90">Edición 2026</span>
                     </div>
                     
                     <h1 class="flex flex-col gap-2 md:gap-4">
                         <span class="text-xl md:text-2xl lg:text-3xl font-medium text-white/80 tracking-wide">
-                            State of the Art in
+                            State of the Art: Innovación y Medicina de Precisión
                         </span>
                         <span class="text-5xl md:text-7xl lg:text-8xl font-black leading-[1.05] tracking-ultra text-balance">
                             Cáncer de <br>
@@ -280,7 +291,7 @@
             </div>
         </section>
 
-        <!-- Itinerario Curricular: 8 PUNTOS COMPLETOS -->
+        <!-- Itinerario Curricular -->
         <section id="programa" class="min-h-screen py-32 bg-surface-lowest">
             <div class="max-w-7xl mx-auto px-6">
                 <div class="mb-20 text-center reveal">
@@ -290,28 +301,30 @@
                 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
                     <div class="lg:col-span-4 sticky top-32 reveal">
-                        <p class="text-lg font-bold text-primary mb-6 uppercase tracking-[0.2em] italic">3 Módulos / 30 Temas.</p>
+                        <!-- Actualizado Eliminado el /30 Temas -->
+                        <p class="text-lg font-bold text-primary mb-6 uppercase tracking-[0.2em] italic">3 Módulos.</p>
                         <p class="text-on-surface/50 leading-relaxed text-sm italic border-l border-outline/30 pl-6 mb-8">
                             Cada módulo garantiza una inmersión clínica profunda a través de los 8 pilares de la metodología Hygieia Hub.
                         </p>
                         <div class="bg-surface-low p-8 rounded-2xl border border-outline/5">
                             <h5 class="text-[10px] font-black uppercase tracking-stately text-secondary mb-6">Metodología Hygieia</h5>
                             <div class="grid grid-cols-2 gap-4">
+                                <!-- Actualizados Textos Cajas Nomenclatura -->
                                 <div class="flex flex-col items-center text-center p-3 bg-white rounded-xl shadow-sm">
                                     <span class="material-symbols-outlined text-primary text-xl mb-2">podcasts</span>
-                                    <span class="text-[8px] font-bold uppercase tracking-widest leading-none">Podcast</span>
+                                    <span class="text-[8px] font-bold uppercase tracking-widest leading-none">Exec. Brief</span>
                                 </div>
                                 <div class="flex flex-col items-center text-center p-3 bg-white rounded-xl shadow-sm">
                                     <span class="material-symbols-outlined text-primary text-xl mb-2">menu_book</span>
-                                    <span class="text-[8px] font-bold uppercase tracking-widest leading-none">Syllabus</span>
+                                    <span class="text-[8px] font-bold uppercase tracking-widest leading-none">Sci. Core</span>
                                 </div>
                                 <div class="flex flex-col items-center text-center p-3 bg-white rounded-xl shadow-sm">
                                     <span class="material-symbols-outlined text-primary text-xl mb-2">campaign</span>
-                                    <span class="text-[8px] font-bold uppercase tracking-widest leading-none">Hot Issues</span>
+                                    <span class="text-[8px] font-bold uppercase tracking-widest leading-none">Crit. Debate</span>
                                 </div>
                                 <div class="flex flex-col items-center text-center p-3 bg-white rounded-xl shadow-sm">
-                                    <span class="material-symbols-outlined text-primary text-xl mb-2">psychology</span>
-                                    <span class="text-[8px] font-bold uppercase tracking-widest leading-none">Cases</span>
+                                    <span class="material-symbols-outlined text-primary text-xl mb-2">rocket_launch</span>
+                                    <span class="text-[8px] font-bold uppercase tracking-widest leading-none">Pract. Insights</span>
                                 </div>
                             </div>
                         </div>
@@ -331,15 +344,15 @@
                                 <div class="px-8 pb-10 grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">podcasts</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Clinical Synthesis</h5><p class="text-[11px] text-on-surface/60">Resumen en audio y texto del mapa genómico actual.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Executive Brief</h5><p class="text-[11px] text-on-surface/60">Resumen en audio y texto del mapa genómico actual.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">menu_book</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Syllabus</h5><p class="text-[11px] text-on-surface/60">Artículos completos de ASCO sobre testeo IHC de FRα.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Scientific Core</h5><p class="text-[11px] text-on-surface/60">Artículos completos de ASCO sobre testeo IHC de FRα.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">campaign</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Hot Issues</h5><p class="text-[11px] text-on-surface/60">Controversias: El momento óptimo de la biopsia molecular.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Critical Debate</h5><p class="text-[11px] text-on-surface/60">Controversias: El momento óptimo de la biopsia molecular.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">open_in_new</span>
@@ -347,7 +360,7 @@
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">rocket_launch</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Podium to Practice</h5><p class="text-[11px] text-on-surface/60">Algoritmo clínico para la solicitud del test en el hospital.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Practice insights</h5><p class="text-[11px] text-on-surface/60">Algoritmo clínico para la solicitud del test en el hospital.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">psychology</span>
@@ -378,15 +391,15 @@
                                 <div class="px-8 pb-10 grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">podcasts</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Clinical Synthesis</h5><p class="text-[11px] text-on-surface/60">El cambio de estándar en cáncer resistente al platino.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Executive Brief</h5><p class="text-[11px] text-on-surface/60">El cambio de estándar en cáncer resistente al platino.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">menu_book</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Syllabus</h5><p class="text-[11px] text-on-surface/60">Resultados pivotales de los estudios MIRASOL y SORAYA.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Scientific Core</h5><p class="text-[11px] text-on-surface/60">Resultados pivotales de los estudios MIRASOL y SORAYA.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">campaign</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Hot Issues</h5><p class="text-[11px] text-on-surface/60">Debate: Secuenciación tras antiangiogénicos e iPARP.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Critical Debate</h5><p class="text-[11px] text-on-surface/60">Debate: Secuenciación tras antiangiogénicos e iPARP.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">open_in_new</span>
@@ -394,7 +407,7 @@
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">rocket_launch</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Podium to Practice</h5><p class="text-[11px] text-on-surface/60">Guía práctica de dosificación y perfiles de respuesta.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Practice insights</h5><p class="text-[11px] text-on-surface/60">Guía práctica de dosificación y perfiles de respuesta.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">psychology</span>
@@ -425,15 +438,15 @@
                                 <div class="px-8 pb-10 grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">podcasts</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Clinical Synthesis</h5><p class="text-[11px] text-on-surface/60">Humanización y bienestar percibido por la paciente.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Executive Brief</h5><p class="text-[11px] text-on-surface/60">Humanización y bienestar percibido por la paciente.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">menu_book</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Syllabus</h5><p class="text-[11px] text-on-surface/60">Análisis de PROs en el tratamiento de tumores ginecológicos.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Scientific Core</h5><p class="text-[11px] text-on-surface/60">Análisis de PROs en el tratamiento de tumores ginecológicos.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">campaign</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Hot Issues</h5><p class="text-[11px] text-on-surface/60">Retos en la comunicación de toxicidades especializadas.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Critical Debate</h5><p class="text-[11px] text-on-surface/60">Retos en la comunicación de toxicidades especializadas.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">open_in_new</span>
@@ -441,7 +454,7 @@
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">rocket_launch</span>
-                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Podium to Practice</h5><p class="text-[11px] text-on-surface/60">Check-list para el seguimiento integral de la paciente.</p></div>
+                                        <div><h5 class="text-xs font-bold text-primary uppercase mb-1">Practice insights</h5><p class="text-[11px] text-on-surface/60">Check-list para el seguimiento integral de la paciente.</p></div>
                                     </div>
                                     <div class="flex gap-4 items-start p-4 bg-surface/30 rounded-xl">
                                         <span class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">psychology</span>
@@ -523,7 +536,8 @@
                     <div class="bg-white p-12 rounded-3xl border border-outline/5 shadow-sm reveal hover:shadow-lg transition-shadow">
                         <span class="text-[10px] md:text-xs font-black text-secondary tracking-widest uppercase mb-6 block italic">Editor en Jefe</span>
                         <h4 class="text-3xl font-black text-primary mb-4">Dr. Pere Gascón</h4>
-                        <p class="text-sm md:text-base font-bold text-outline opacity-70 leading-relaxed">Consultor Senior Emérito. Hospital Clínic de Barcelona. Referente Hipocrático.</p>
+                        <!-- Actualizado filiación Dr. Pere Gascón -->
+                        <p class="text-xs md:text-sm font-medium text-outline opacity-80 leading-relaxed">Catedrático, director de la cátedra CELLEX de Oncología y del Conocimiento Multidisciplinar. Ex jefe del Servicio de Oncología Médica y Coordinador Científico del Instituto Clínico de Enfermedades Hemato-Oncológicas del Hospital Clínic de Barcelona.</p>
                     </div>
                     <div class="bg-white p-12 rounded-3xl border border-outline/5 shadow-sm reveal hover:shadow-lg transition-shadow" style="transition-delay: 0.1s;">
                         <span class="text-[10px] md:text-xs font-black text-secondary tracking-widest uppercase mb-6 block italic">Editor Módulo 1</span>
@@ -537,11 +551,13 @@
                     </div>
                 </div>
 
-                <!-- Logos SEOM, GEICO, CFC en una sola línea -->
+                <!-- Logos SEOM (aumentado), GEICO, CFC (Extensión PNG corregida) -->
                 <div class="mt-20 pt-12 border-t border-outline/10 flex flex-row justify-center items-center gap-6 md:gap-16 lg:gap-24 reveal w-full overflow-hidden">
-                    <img src="./logos/logo_seom.png" alt="Logo SEOM" class="h-12 md:h-20 lg:h-24 w-auto object-contain drop-shadow-sm hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/250x100/transparent/045150?text=LOGO+SEOM'">
+                    <!-- Logo SEOM Aumentado en tamaño -->
+                    <img src="./logos/logo_seom.png" alt="Logo SEOM" class="h-16 md:h-24 lg:h-32 w-auto object-contain drop-shadow-sm hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/250x100/transparent/045150?text=LOGO+SEOM'">
                     <img src="./logos/logo_geico.png" alt="Logo GEICO" class="h-10 md:h-16 lg:h-20 w-auto object-contain drop-shadow-sm hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/250x100/transparent/045150?text=LOGO+GEICO'">
-                    <img src="./logos/logo_cfc.png" alt="Logo CFC" class="h-12 md:h-20 lg:h-24 w-auto object-contain drop-shadow-sm hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/250x120/transparent/045150?text=LOGO+CFC'">
+                    <!-- Logo CFC Corregida la extensión a .PNG mayúscula -->
+                    <img src="./logos/logo_cfc.PNG" alt="Logo CFC" class="h-12 md:h-20 lg:h-24 w-auto object-contain drop-shadow-sm hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/250x120/transparent/045150?text=LOGO+CFC'">
                 </div>
             </div>
         </section>
@@ -579,19 +595,108 @@
         </section>   
     </main>
 
+    <!-- Modales -->
+    <div id="modal-aviso" class="modal fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="absolute inset-0 bg-primary/90 backdrop-blur-sm cursor-pointer" onclick="closeModal('modal-aviso')"></div>
+        <div class="bg-surface relative z-10 w-full max-w-3xl max-h-[85vh] rounded-2xl shadow-2xl flex flex-col mx-4 overflow-hidden border border-outline/20">
+            <div class="flex justify-between items-center p-6 border-b border-outline/10 bg-white">
+                <h2 class="text-xl font-bold text-primary font-headline">Aviso Legal</h2>
+                <button onclick="closeModal('modal-aviso')" class="text-outline hover:text-secondary transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-8 overflow-y-auto font-body text-sm text-on-surface/80 space-y-6">
+                <div class="prose prose-sm max-w-none prose-headings:text-primary prose-a:text-secondary">
+                    <p class="font-bold text-primary">Información General</p>
+                    <p>En cumplimiento de lo dispuesto en la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que el presente sitio web tiene carácter corporativo, institucional y estrictamente informativo.</p>
+                    
+                    <p class="font-bold text-primary mt-6">Titular del Sitio</p>
+                    <p>HYGEIA LEARNING HUB, SL</p>
+                    <p>NIF/CIF: B26580704</p>
+                    <p>Domicilio social: C\ Capitan Arenas 22 1-3 08034 Barcelona</p>
+                    <p>Correo electrónico de contacto: info@hygeia.network</p>
+
+                    <p>El acceso, la navegación y el uso del sitio web atribuyen la condición de usuario e implican la aceptación plena del presente Aviso legal.</p>
+
+                    <p class="font-bold text-primary mt-6">Finalidad del sitio</p>
+                    <p>Este sitio web tiene como finalidad ofrecer información sobre la actividad de HG en el marco del desarrollo, impulso y comunicación de proyectos formativos de alto nivel, concebidos en colaboración con fundaciones, instituciones y otras entidades que aportan valor docente, académico e institucional, con una finalidad estrictamente informativa y no vinculante.</p>
+
+                    <p class="font-bold text-primary mt-6">Uso de los contenidos</p>
+                    <p>El usuario se compromete a realizar un uso adecuado, responsable y respetuoso de los contenidos del sitio web, de conformidad con la legislación vigente, la buena fe y los principios generales de convivencia digital.</p>
+                    
+                    <p class="font-bold text-primary mt-6">Propiedad intelectual y créditos de imagen</p>
+                    <p>Todos los contenidos del sitio web —incluidos textos, documentos, imágenes, elementos gráficos, diseño y estructura— son titularidad de HG o se utilizan bajo las correspondientes licencias.</p>
+                    
+                    <p>HG vela activamente por el respeto de los derechos de autoría y licencia. Algunas imágenes pueden estar sujetas a licencias Creative Commons u otras similares y se encuentran debidamente acreditadas en la página de Atribuciones, accesible desde el pie de página del sitio web.</p>
+
+                    <p class="font-bold text-primary mt-6">Responsabilidad</p>
+                    <p>HG no se hace responsable de los daños y perjuicios derivados del uso de la información contenida en este sitio web, ni de posibles errores, omisiones o contenidos desactualizados.</p>
+
+                    <p class="font-bold text-primary mt-6">Legislación aplicable</p>
+                    <p>El presente Aviso legal se rige por la legislación española vigente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-privacidad" class="modal fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="absolute inset-0 bg-primary/90 backdrop-blur-sm cursor-pointer" onclick="closeModal('modal-privacidad')"></div>
+        <div class="bg-surface relative z-10 w-full max-w-3xl max-h-[85vh] rounded-2xl shadow-2xl flex flex-col mx-4 overflow-hidden border border-outline/20">
+            <div class="flex justify-between items-center p-6 border-b border-outline/10 bg-white">
+                <h2 class="text-xl font-bold text-primary font-headline">Política de Privacidad Institucional</h2>
+                <button onclick="closeModal('modal-privacidad')" class="text-outline hover:text-secondary transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-8 overflow-y-auto font-body text-sm text-on-surface/80 space-y-6">
+                <div class="prose prose-sm max-w-none prose-headings:text-primary prose-a:text-secondary">
+                    <p class="font-bold text-primary">Información General</p>
+                    <p>HLH vela por la protección de la privacidad y por el tratamiento responsable de los datos personales, de conformidad con el Reglamento (UE) 2016/679 (RGPD) y la normativa vigente en materia de protección de datos.</p>
+
+                    <p class="font-bold text-primary mt-6">Titular del Sitio</p>
+                    <p>HYGEIA LEARNING HUB, SL</p>
+                    <p>NIF/CIF: B26580704</p>
+                    <p>Domicilio social: C\ Capitan Arenas 22 1-3 08034 Barcelona</p>
+                    <p>Correo electrónico de contacto: info@hygeia.network</p>
+
+                    <p class="font-bold text-primary mt-6">Datos personales</p>
+                    <p>Este sitio web puede recoger datos personales exclusivamente a través de formularios de contacto o mediante comunicaciones electrónicas iniciadas voluntariamente por el usuario. Los datos recogidos son los estrictamente necesarios para atender consultas de carácter institucional o profesional.</p>
+
+                    <p class="font-bold text-primary mt-6">Finalidad del tratamiento</p>
+                    <p>Los datos personales se tratan únicamente para atender comunicaciones, facilitar información relacionada con las actividades y proyectos impulsados por HG y garantizar una relación institucional adecuada. En ningún caso se utilizarán con fines comerciales o publicitarios.</p>
+                    
+                    <p class="font-bold text-primary mt-6">Base legal</p>
+                    <p>La base legal del tratamiento es el consentimiento del usuario y, en su caso, el cumplimiento de obligaciones legales.</p>
+                    
+                    <p class="font-bold text-primary mt-6">Conservación de los datos</p>
+                    <p>Los datos personales se conservarán durante el tiempo estrictamente necesario para cumplir la finalidad para la que fueron recabados.</p>
+
+                    <p class="font-bold text-primary mt-6">Destinatarios</p>
+                    <p>Los datos no serán cedidos a terceros, salvo obligación legal.</p>
+                    
+                    <p class="font-bold text-primary mt-6">Derechos del Usuario</p>
+                    <p>El usuario puede ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad mediante comunicación escrita dirigida al responsable del tratamiento.</p>
+
+                    <p class="font-bold text-primary mt-6">Medidas de seguridad</p>
+                    <p>HG aplica las medidas técnicas y organizativas adecuadas para garantizar la seguridad, integridad y confidencialidad de los datos personales.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer Institucional Estrecho -->
     <footer class="py-8 md:py-12 bg-surface text-primary border-t border-outline/10">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-center md:text-left">
                 <img src="./logos/logo_hygeia.png" alt="Hygieia" class="h-12 lg:h-16 w-auto" onerror="this.src='https://placehold.co/250x80/transparent/045150?text=HYGIEIA'">
                 <p class="text-[9px] font-black uppercase tracking-[0.4em] text-outline leading-relaxed md:border-l md:border-outline/20 md:pl-8">
-                    © 2027 — Madrid / Barcelona <br>
+                    © 2026 — Madrid / Barcelona <br>
                     CME.SoA.ONC.GIN.ESP
                 </p>
             </div>
             <div class="flex gap-8 text-[10px] font-black uppercase tracking-stately text-primary/60">
-                <a href="#" class="hover:text-secondary transition-colors">Aviso Legal</a>
-                <a href="#" class="hover:text-secondary transition-colors">Privacidad</a>
+                <a href="#" onclick="event.preventDefault(); openModal('modal-aviso')" class="hover:text-secondary transition-colors cursor-pointer">Aviso Legal</a>
+                <a href="#" onclick="event.preventDefault(); openModal('modal-privacidad')" class="hover:text-secondary transition-colors cursor-pointer">Privacidad</a>
             </div>
         </div>
     </footer>
@@ -619,29 +724,48 @@
                 content.style.maxHeight = content.scrollHeight + "px";
             }
         }
-    </script>
 
-    <!-- Script de n8n Chat Personalizado con Color Oro Blindado -->
-    <script type="module">
-      import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
-
-      createChat({
-        webhookUrl: 'https://n8n.asklepiosdat.com/webhook/edfb4e9b-1e66-4b06-975e-b200f5213782/chat',
-        initialMessages: [
-            '¡Hola! Soy el Asesor Académico de Hygieia Hub.',
-            '¿En qué puedo ayudarte hoy sobre el nuevo programa State of the Art in Ovarian Cancer?'
-        ],
-        i18n: {
-            en: {
-                title: 'Hygieia Hub', 
-                subtitle: 'Asesoría Académica Institucional',
-                getStarted: 'Nueva conversación', 
-                chatInput: { 
-                    placeholder: 'Escribe tu consulta aquí...' 
-                }
+        // Lógica de Modales
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                // Bloquear scroll de la página de fondo
+                document.body.style.overflow = 'hidden';
             }
         }
-      });
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                // Restaurar scroll
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+    
+    <!-- Módulo n8n Chat AI (Ovario) Blindado -->
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+        createChat({
+            webhookUrl: 'https://n8n.asklepiosdat.com/webhook/4f724329-ff78-4755-b9df-c7e85ed766c8/chat',
+            initialMessages: [
+                '¡Hola! Soy el Asesor Académico de Hygieia Hub.',
+                '¿En qué puedo ayudarte hoy sobre el nuevo programa State of the Art in Ovarian Cancer?'
+            ],
+            i18n: {
+                en: {
+                    title: 'Hygieia Hub', 
+                    subtitle: 'Asesoría Académica Institucional',
+                    getStarted: 'Nueva conversación', 
+                    chatInput: { 
+                        placeholder: 'Escribe tu consulta aquí...' 
+                    }
+                }
+            }
+        });
     </script>
 </body>
 </html>
